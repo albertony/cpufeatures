@@ -35,7 +35,7 @@ public:
     static bool SSE3(void) { return CPU_Rep.f_1_ECX_[0]; }
     static bool PCLMULQDQ(void) { return CPU_Rep.f_1_ECX_[1]; }
     static bool MONITOR(void) { return CPU_Rep.f_1_ECX_[3]; }
-	static bool VMX(void) { return CPU_Rep.f_1_ECX_[5]; } // Added by Albertony
+	static bool VMX(void) { return CPU_Rep.isIntel_ && CPU_Rep.f_1_ECX_[5]; } // Added by Albertony: Intel VT-x
 	static bool SSSE3(void) { return CPU_Rep.f_1_ECX_[9]; }
     static bool FMA(void) { return CPU_Rep.f_1_ECX_[12]; }
     static bool CMPXCHG16B(void) { return CPU_Rep.f_1_ECX_[13]; }
@@ -75,6 +75,7 @@ public:
     static bool SHA(void) { return CPU_Rep.f_7_EBX_[29]; }
     static bool PREFETCHWT1(void) { return CPU_Rep.f_7_ECX_[0]; }
     static bool LAHF(void) { return CPU_Rep.f_81_ECX_[0]; }
+    static bool SVM(void) { return CPU_Rep.isAMD_ && CPU_Rep.f_81_ECX_[2]; } // Added by Albertony: AMD-V
     static bool LZCNT(void) { return CPU_Rep.f_81_ECX_[5]; } // Changed by Albertony: AMD sets this bit too (calls it ABM), so not Intel-only
     static bool ABM(void) { return CPU_Rep.f_81_ECX_[5]; } // Changed by Albertony: Same bit as LZCNT, so not AMD-only
     static bool SSE4a(void) { return CPU_Rep.isAMD_ && CPU_Rep.f_81_ECX_[6]; }
@@ -228,7 +229,6 @@ static void _print_cpu_features(std::wostream& stream, bool print_supported, boo
     support_message(L"MMX",         InstructionSet::MMX(), print_supported, print_unsupported, print_xml);
     support_message(L"MMXEXT",      InstructionSet::MMXEXT(), print_supported, print_unsupported, print_xml);
     support_message(L"MONITOR",     InstructionSet::MONITOR(), print_supported, print_unsupported, print_xml);
-	support_message(L"VMX",         InstructionSet::VMX(), print_supported, print_unsupported, print_xml);
     support_message(L"MOVBE",       InstructionSet::MOVBE(), print_supported, print_unsupported, print_xml);
     support_message(L"MSR",         InstructionSet::MSR(), print_supported, print_unsupported, print_xml);
     support_message(L"OSXSAVE",     InstructionSet::OSXSAVE(), print_supported, print_unsupported, print_xml);
@@ -248,8 +248,10 @@ static void _print_cpu_features(std::wostream& stream, bool print_supported, boo
     support_message(L"SSE4.2",      InstructionSet::SSE42(), print_supported, print_unsupported, print_xml);
     support_message(L"SSE4a",       InstructionSet::SSE4a(), print_supported, print_unsupported, print_xml);
     support_message(L"SSSE3",       InstructionSet::SSSE3(), print_supported, print_unsupported, print_xml);
+    support_message(L"SVM",         InstructionSet::SVM(), print_supported, print_unsupported, print_xml); // Added by Albertony
     support_message(L"SYSCALL",     InstructionSet::SYSCALL(), print_supported, print_unsupported, print_xml);
     support_message(L"TBM",         InstructionSet::TBM(), print_supported, print_unsupported, print_xml);
+    support_message(L"VMX",         InstructionSet::VMX(), print_supported, print_unsupported, print_xml); // Added by Albertony
     support_message(L"XOP",         InstructionSet::XOP(), print_supported, print_unsupported, print_xml);
     support_message(L"XSAVE",       InstructionSet::XSAVE(), print_supported, print_unsupported, print_xml);
 

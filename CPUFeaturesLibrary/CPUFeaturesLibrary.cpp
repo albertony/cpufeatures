@@ -2,6 +2,7 @@
 // Library exposing simple functions for checking a single CPU feature (extended instruction set support) of the executing processor.
 //
 // Functions:
+//    bool SupportLongMode()
 //    bool SupportSSE()
 //    bool SupportSSE2()
 //    bool SupportSSE3()
@@ -12,6 +13,9 @@
 //    bool SupportAVX2()
 //    bool SupportAVX512()
 //    bool SupportAES()
+//    bool SupportRDRND()
+//    bool SupportVMX()
+//    bool SupportSVM()
 //
 #include "Targetver.h"
 #include "CPUFeaturesLibrary.h"
@@ -86,5 +90,9 @@ bool SupportRDRND()
 }
 bool SupportVMX()
 {
-	return CheckFeature(1, 2, 25); // Function id 1 contains bitset with flags for main features, and in third register (ECX) bit 5 indicates Virtual Machine eXtensions (Intel VT-x and AMD-V).
+	return CheckFeature(1, 2, 5); // Function id 1 contains bitset with flags for main features, and in third register (ECX) bit 5 indicates Virtual Machine eXtensions (Intel VT-x, see SupportSVM for AMD-V).
+}
+bool SupportSVM()
+{
+	return CheckFeature(0x80000001, 2, 2); // Function id 0x80000001 contains bitset with flags for extended processor info and features, and in third register (ECX) bit 2 indicates Secure Virtual Machine (AMD-V, see SupportVMX for Intel VT-x).
 }

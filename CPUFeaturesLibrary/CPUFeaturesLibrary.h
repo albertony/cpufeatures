@@ -20,3 +20,5 @@ LIBRARY_API bool SupportAVX2();
 LIBRARY_API bool SupportAVX512();
 LIBRARY_API bool SupportAES();
 LIBRARY_API bool SupportRDRND();
+LIBRARY_API bool SupportVMX();
+LIBRARY_API bool SupportSVM();

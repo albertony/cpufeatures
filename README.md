@@ -83,6 +83,13 @@ information returned with various values of function_id is processor-dependent.
 This implementation is detecting most features, from Intel and AMD processors,
 but can only be compiled by Microsoft (Visual C++) compiler.
 
+**Note:** VMX (Intel VT-x) and SVM (AMD-V) only tell what the processor reports, not whether hardware
+virtualization can actually be used. They are still reported as supported when virtualization is
+disabled in the firmware (BIOS/UEFI). And when Hyper-V is running, which is also used by for example
+WSL 2, Windows Sandbox and Memory integrity, Windows itself runs as a guest and the hypervisor hides
+them, so they are reported as not supported even though virtualization works. The same applies to
+SupportVMX and SupportSVM in CPUFeaturesLibrary.
+
 Most of the source code is copied from the Microsoft Docs article about the __cpuid/__cpuidex
 intrinsic, just slightly modified to fit my application.
 
@@ -241,8 +248,8 @@ number as arguments and checks if the bit is set. Return value is a nonzero sign
 if the bit is set, otherwise it is zero.
 
 Exported functions:
-    int cpuid(unsigned char function_id, unsigned char register_number, unsigned char bit_number)
-    int cpuidex(unsigned char function_id, unsigned char subfunction_id, unsigned char register_number, unsigned char bit_number)
+    int cpuid(int function_id, unsigned char register_number, unsigned char bit_number)
+    int cpuidex(int function_id, int subfunction_id, unsigned char register_number, unsigned char bit_number)
 
 The interface are tried to be as generally simple to use as possible, for instance for
 loading the library into a managed environment such as C# and PowerShell using DllImport:
@@ -254,8 +261,10 @@ loading the library into a managed environment such as C# and PowerShell using D
 - Uses signed integer as the return type, same as Windows API type BOOL, instead of native bool
   since that is more conformant. For example in .NET the native bool type is 1 byte while in C++ it
   is normally 4 byte (int), which may lead lead to problems if not specifying the marshalling accurately.
-- Specifies input arguments, which are all low unsigned integers, as type unsigned char, which is the
-  same as Windows API type BYTE and also matches the .NET type byte.
+- Specifies the register and bit number arguments, which are low unsigned integers, as type unsigned
+  char, which is the same as Windows API type BYTE and also matches the .NET type byte. The function
+  and subfunction ids are signed integers (int), so that extended function ids from 0x80000000 can be
+  passed, as negative numbers (in PowerShell a hex literal such as 0x80000001 already is one).
 
 **Example usage from PowerShell:**
 
@@ -267,10 +276,10 @@ loading the library into a managed environment such as C# and PowerShell using D
 Add-Type –MemberDefinition @"
 [DllImport("cpuid64.dll")]
 [return: MarshalAs(UnmanagedType.Bool)]
-public static extern bool cpuid(byte function_id, byte register_number, byte bit_number);
+public static extern bool cpuid(int function_id, byte register_number, byte bit_number);
 [DllImport("cpuid64.dll")]
 [return: MarshalAs(UnmanagedType.Bool)]
-public static extern bool cpuidex(byte function_id, byte subfunction_id, byte register_number, byte bit_number);
+public static extern bool cpuidex(int function_id, int subfunction_id, byte register_number, byte bit_number);
 "@ -Name "cpuidlib" -Namespace ""
 
 # PowerShell wrapper functions for looking up some of the most relevant CPU features.

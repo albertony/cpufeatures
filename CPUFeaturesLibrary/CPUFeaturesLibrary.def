@@ -11,3 +11,5 @@ EXPORTS
 	SupportAVX512
 	SupportAES
 	SupportRDRND
+	SupportVMX
+	SupportSVM

@@ -43,8 +43,8 @@ int wmain(int argc, wchar_t *argv[], wchar_t *envp[])
 		std::wcout << L"argument -supported (-s) or -unsupported (-u). Optionally the result can be" << std::endl;
 		std::wcout << L"presented as XML instead of the default human readable format, by specifying" << std::endl;
 		std::wcout << L"argument -xml (-x). This can be useful when called from for example PowerShell." << std::endl;
-		std::wcout << L"has suffix 32 or 64 according to platform architecture, and debug builds have" << std::endl;
-		std::wcout << L"additional suffix d." << std::endl;
+		std::wcout << L"The executable has name suffix 32 or 64 according to platform architecture," << std::endl;
+		std::wcout << L"and debug builds have additional suffix d." << std::endl;
 		std::wcout << std::endl;
 		std::wcout << L"Usage:" << std::endl;
 		std::wcout << L"  CPUFeatures[32|64][d] [-help|-h|-?]" << std::endl;
