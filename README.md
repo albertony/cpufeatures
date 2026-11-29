@@ -259,8 +259,9 @@ loading the library into a managed environment such as C# and PowerShell using D
   WINAPI, APIENTRY etc), and
   the default of the DllImport attribute in .NET.
 - Uses signed integer as the return type, same as Windows API type BOOL, instead of native bool
-  since that is more conformant. For example in .NET the native bool type is 1 byte while in C++ it
-  is normally 4 byte (int), which may lead lead to problems if not specifying the marshalling accurately.
+  since that is more conformant. For example in C++ the native bool type is normally 1 byte, while .NET
+  by default marshals bool as the 4 byte Windows API type BOOL, which may lead to problems if not
+  specifying the marshalling accurately.
 - Specifies the register and bit number arguments, which are low unsigned integers, as type unsigned
   char, which is the same as Windows API type BYTE and also matches the .NET type byte. The function
   and subfunction ids are signed integers (int), so that extended function ids from 0x80000000 can be
