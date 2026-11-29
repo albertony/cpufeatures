@@ -117,10 +117,10 @@ int __stdcall cpuid(int function_id, unsigned char register_number, unsigned cha
 {
 	int support = 0;
 	if ((function_id > 0 && function_id <= max_function_id) || (function_id < 0 && function_id <= max_extended_function_id)) { // Regular function ids are positive, extended function id have value above INT32_MAX (2147483647) and are therefore represented negative signed integers
-		if (register_number < 4) { // Four registers (EAX, EBX, ECX, and EDX), numbered 0,1,2,3.
+		if (register_number < 4 && bit_number < 32) { // Four registers (EAX, EBX, ECX, and EDX), numbered 0,1,2,3, each with 32 bits, numbered 0-31.
 			int cpu_info[4]; // Value of the four registers EAX, EBX, ECX, and EDX, each 32-bit integers
 			__cpuid(cpu_info, function_id);
-			support = (cpu_info[register_number] & 1 << bit_number); // Check specified bit in specified register
+			support = (cpu_info[register_number] & 1u << bit_number); // Check specified bit in specified register
 		}
 	}
 	return support;
@@ -129,10 +129,10 @@ int __stdcall cpuidex(int function_id, int subfunction_id, unsigned char registe
 {
 	int support = 0;
 	if ((function_id > 0 && function_id <= max_function_id) || (function_id < 0 && function_id <= max_extended_function_id)) { // Regular function ids are positive, extended function id have value above INT32_MAX (2147483647) and are therefore represented negative signed integers
-		if (register_number < 4) { // Four registers (EAX, EBX, ECX, and EDX), numbered 0,1,2,3.
+		if (register_number < 4 && bit_number < 32) { // Four registers (EAX, EBX, ECX, and EDX), numbered 0,1,2,3, each with 32 bits, numbered 0-31.
 			int cpu_info[4]; // Value of the four registers EAX, EBX, ECX, and EDX, each 32-bit integers
 			__cpuidex(cpu_info, function_id, subfunction_id);
-			support = (cpu_info[register_number] & 1 << bit_number); // Check specified bit in specified register
+			support = (cpu_info[register_number] & 1u << bit_number); // Check specified bit in specified register
 		}
 	}
 	return support;
