@@ -18,7 +18,7 @@
 // See also: https://software.intel.com/sites/default/files/managed/c5/15/architecture-instruction-set-extensions-programming-reference.pdf
 //
 //
-// Advanced Vector Extensions (AVX) 
+// Advanced Vector Extensions (AVX)
 //   AVX is the original extension, introduced in the Sandy Bridge architecture in 2008.
 //   AVX2 expands AVX and introduces Fused Multiply-Accumulate (FMA) operations. Introduced in the Haswell architecture in 2013.
 //   AVX-512 expands to 512-bit support utilizing a new EVEX prefix encoding proposed by Intel in July 2013. Introduced with the Knights Landing architecture in 2015.
@@ -34,15 +34,15 @@
 //     AVX-512 Vector Length Extensions (VL) – extends most AVX-512 operations to also operate on XMM (128-bit) and YMM (256-bit) registers (including XMM16-XMM31 and YMM16-YMM31 in x86-64 mode).
 //     AVX-512 Byte and Word Instructions (BW) – extends AVX-512 to cover 8-bit and 16-bit integer operations.
 //     AVX-512 Doubleword and Quadword Instructions (DQ) – enhanced 32-bit and 64-bit integer operations.
-//  Part 3 (Introduced in Cannonlake):
+//   Part 3 (Introduced in Cannonlake):
 //     AVX-512 Integer Fused Multiply Add (IFMA) - fused multiply add for 512-bit integers.
 //     AVX-512 Vector Byte Manipulation Instructions (VBMI) adds vector byte permutation instructions which are not present in AVX-512BW.
-// Part 4 (Introduced with Ice Lake):
+//   Part 4 (Introduced with Ice Lake):
 //     AVX-512 Vector Neural Network Instructions Word variable precision (VNNI) - vector instructions for deep learning.
 //     AVX-512 Vector Bit Manipulation Instructions 2 (VBMI2)
 //     AVX-512 Vector Population Count D/Q (POPCNTDQ)
 //     AVX-512 BITALG (BITALG)
-// Part 5 (Introduced in Knights Mill):
+//   Part 5 (Introduced in Knights Mill):
 //     AVX-512 Vector Neural Network Instructions Word variable precision (4VNNIW) - vector instructions for deep learning, enhanced word, variable precision.
 //     AVX-512 Fused Multiply Accumulation Packed Single precision (4FMAPS) - vector instructions for deep learning, floating point, single precision.
 // Only the core extension AVX-512F (AVX-512 Foundation) is required by all implementations.
@@ -101,13 +101,13 @@ static AVXFeatures _get_avx_features()
 }
 
 static void _print_feature_support(std::wostream& stream, const wchar_t* feature_name, bool is_supported, bool print_if_supported, bool print_if_unsupported, bool print_xml) {
-    if ((is_supported && print_if_supported) || (!is_supported && print_if_unsupported)) {
-        if (print_xml) {
-            stream << L"<feature name=\"" << feature_name << L"\" supported=\"" << (is_supported ? "true" : "false") << "\"/>" << std::endl;
-        } else {
-            stream << feature_name << (is_supported ? " supported" : " not supported") << std::endl;
-        }
-    }
+	if ((is_supported && print_if_supported) || (!is_supported && print_if_unsupported)) {
+		if (print_xml) {
+			stream << L"<feature name=\"" << feature_name << L"\" supported=\"" << (is_supported ? "true" : "false") << "\"/>" << std::endl;
+		} else {
+			stream << feature_name << (is_supported ? " supported" : " not supported") << std::endl;
+		}
+	}
 };
 
 static void _print_avx_features(std::wostream& stream, const AVXFeatures& features, bool print_supported, bool print_unsupported, bool print_xml)
@@ -143,5 +143,4 @@ void print_avx_features(std::wostream& stream, bool print_supported, bool print_
 		stream << L"</features>" << std::endl;
 		stream << L"</cpu>" << std::endl;
 	}
-
 }

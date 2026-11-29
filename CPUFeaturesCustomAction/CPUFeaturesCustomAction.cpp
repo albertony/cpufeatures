@@ -5,17 +5,17 @@ Contains individual methods each checking a single specific CPU feature.
 
 Functions supported:
 
-   SupportSSE
-   SupportSSE2
-   SupportSSE3
-   SupportSSSE3
-   SupportSSE41
-   SupportSSE42
-   SupportAVX
-   SupportAVX2
-   SupportAVX512
-   SupportAES
-   SupportRDRND
+  SupportSSE
+  SupportSSE2
+  SupportSSE3
+  SupportSSSE3
+  SupportSSE41
+  SupportSSE42
+  SupportAVX
+  SupportAVX2
+  SupportAVX512
+  SupportAES
+  SupportRDRND
 
 Example:
 

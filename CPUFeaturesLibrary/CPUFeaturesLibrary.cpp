@@ -2,20 +2,20 @@
 // Library exposing simple functions for checking a single CPU feature (extended instruction set support) of the executing processor.
 //
 // Functions:
-//    bool SupportLongMode()
-//    bool SupportSSE()
-//    bool SupportSSE2()
-//    bool SupportSSE3()
-//    bool SupportSSSE3()
-//    bool SupportSSE41()
-//    bool SupportSSE42()
-//    bool SupportAVX()
-//    bool SupportAVX2()
-//    bool SupportAVX512()
-//    bool SupportAES()
-//    bool SupportRDRND()
-//    bool SupportVMX()
-//    bool SupportSVM()
+//   bool SupportLongMode()
+//   bool SupportSSE()
+//   bool SupportSSE2()
+//   bool SupportSSE3()
+//   bool SupportSSSE3()
+//   bool SupportSSE41()
+//   bool SupportSSE42()
+//   bool SupportAVX()
+//   bool SupportAVX2()
+//   bool SupportAVX512()
+//   bool SupportAES()
+//   bool SupportRDRND()
+//   bool SupportVMX()
+//   bool SupportSVM()
 //
 #include "Targetver.h"
 #include "CPUFeaturesLibrary.h"

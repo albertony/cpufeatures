@@ -10,8 +10,8 @@ bit sequences of the four registers, it takes a register number and bit number a
 checks if the bit is set. Return value is a nonzero signed integer if the bit is set, otherwise it is zero.
 
 Exported functions:
-  int cpuid(unsigned char function_id, unsigned char register_number, unsigned char bit_number)
-  int cpuidex(unsigned char function_id, unsigned char subfunction_id, unsigned char register_number, unsigned char bit_number)
+  int cpuid(int function_id, unsigned char register_number, unsigned char bit_number)
+  int cpuidex(int function_id, int subfunction_id, unsigned char register_number, unsigned char bit_number)
 
 The interface are tried to be as generally simple to use as possible, for instance for
 loading the library into a managed environment such as C# and PowerShell using DllImport:
@@ -23,65 +23,67 @@ loading the library into a managed environment such as C# and PowerShell using D
 - Uses signed integer as the return type, same as Windows API type BOOL, instead of native bool
   since that is more conformant. For example in .NET the native bool type is 1 byte while in C++ it
   is normally 4 byte (int), which may lead lead to problems if not specifying the marshalling accurately.
-- Specifies input arguments, which are all low unsigned integers, as type unsigned char, which is the
-  same as Windows API type BYTE and also matches the .NET type byte.
+- Specifies the register and bit number arguments, which are low unsigned integers, as type unsigned
+  char, which is the same as Windows API type BYTE and also matches the .NET type byte. The function
+  and subfunction ids are signed integers (int), so that extended function ids from 0x80000000 can be
+  passed, as negative numbers (in PowerShell a hex literal such as 0x80000001 already is one).
 
 PowerShell example:
 
-	# Make sure DllImport will search for the library in the same directory as the current location in PowerShell
-	[IO.Directory]::SetCurrentDirectory((Convert-Path (Get-Location -PSProvider FileSystem)))
+  # Make sure DllImport will search for the library in the same directory as the current location in PowerShell
+  [IO.Directory]::SetCurrentDirectory((Convert-Path (Get-Location -PSProvider FileSystem)))
 
-	# Import the native functions from the library into the managed environment.
-	Add-Type –MemberDefinition @"
-	[DllImport("cpuid64.dll")]
-	[return: MarshalAs(UnmanagedType.Bool)]
-	public static extern bool cpuid(byte function_id, byte register_number, byte bit_number);
-	[DllImport("cpuid64.dll")]
-	[return: MarshalAs(UnmanagedType.Bool)]
-	public static extern bool cpuidex(byte function_id, byte subfunction_id, byte register_number, byte bit_number);
-	"@ -Name "cpuidlib" -Namespace ""
+  # Import the native functions from the library into the managed environment.
+  Add-Type –MemberDefinition @"
+  [DllImport("cpuid64.dll")]
+  [return: MarshalAs(UnmanagedType.Bool)]
+  public static extern bool cpuid(int function_id, byte register_number, byte bit_number);
+  [DllImport("cpuid64.dll")]
+  [return: MarshalAs(UnmanagedType.Bool)]
+  public static extern bool cpuidex(int function_id, int subfunction_id, byte register_number, byte bit_number);
+  "@ -Name "cpuidlib" -Namespace ""
 
-	# PowerShell wrapper functions for looking up some of the most relevant CPU features.
-	function SupportSSE()
-	{
-		[cpuidlib]::cpuid(1, 3, 25) # Function id 1 contains bitset with flags for main features, and in fourth register (EDX) bit 25 indicates SSE.
-	}
-	function SupportSSE2()
-	{
-		[cpuidlib]::cpuid(1, 3, 26) # Function id 1 contains bitset with flags for main features, and in fourth register (EDX) bit 26 indicates SSE2.
-	}
-	function SupportSSE3()
-	{
-		[cpuidlib]::cpuid(1, 2, 0) # Function id 1 contains bitset with flags for main features, and in third register (ECX) bit 0 indicates SSE3.
-	}
-	function SupportSSSE3()
-	{
-		[cpuidlib]::cpuid(1, 2, 9) # Function id 1 contains bitset with flags for main features, and in third register (ECX) bit 9 indicates SSSE3.
-	}
-	function SupportSSE41()
-	{
-		[cpuidlib]::cpuid(1, 2, 19) # Function id 1 contains bitset with flags for main features, and in third register (ECX) bit 19 indicates SSE4.1.
-	}
-	function SupportSSE42()
-	{
-		[cpuidlib]::cpuid(1, 2, 20) # Function id 1 contains bitset with flags for main features, and in third register (ECX) bit 20 indicates SSE4.2.
-	}
-	function SupportAVX()
-	{
-		[cpuidlib]::cpuid(1, 2, 28) # Function id 1 contains bitset with flags for main features, and in third register (ECX) bit 28 indicates AVX.
-	}
-	function SupportAVX2()
-	{
-		[cpuidlib]::cpuid(7, 1, 5) # Function id 7 contains bitset with flags for extended features, and in second register (EBX) bit 5 indicates AVX2.
-	}
-	function SupportAVX512()
-	{
-		[cpuidlib]::cpuid(7, 1, 16) # Function id 7 contains bitset with flags for extended features, and in second register (EBX) bit 16 indicates AVX-512 Foundation - the core extension required by all imiplementations of AVX-512.
-	}
-	function SupportAES()
-	{
-		[cpuidlib]::cpuid(1, 2, 25) # Function id 1 contains bitset with flags for main features, and in third register (ECX) bit 25 indicates AES.
-	}
+  # PowerShell wrapper functions for looking up some of the most relevant CPU features.
+  function SupportSSE()
+  {
+    [cpuidlib]::cpuid(1, 3, 25) # Function id 1 contains bitset with flags for main features, and in fourth register (EDX) bit 25 indicates SSE.
+  }
+  function SupportSSE2()
+  {
+    [cpuidlib]::cpuid(1, 3, 26) # Function id 1 contains bitset with flags for main features, and in fourth register (EDX) bit 26 indicates SSE2.
+  }
+  function SupportSSE3()
+  {
+    [cpuidlib]::cpuid(1, 2, 0) # Function id 1 contains bitset with flags for main features, and in third register (ECX) bit 0 indicates SSE3.
+  }
+  function SupportSSSE3()
+  {
+    [cpuidlib]::cpuid(1, 2, 9) # Function id 1 contains bitset with flags for main features, and in third register (ECX) bit 9 indicates SSSE3.
+  }
+  function SupportSSE41()
+  {
+    [cpuidlib]::cpuid(1, 2, 19) # Function id 1 contains bitset with flags for main features, and in third register (ECX) bit 19 indicates SSE4.1.
+  }
+  function SupportSSE42()
+  {
+    [cpuidlib]::cpuid(1, 2, 20) # Function id 1 contains bitset with flags for main features, and in third register (ECX) bit 20 indicates SSE4.2.
+  }
+  function SupportAVX()
+  {
+    [cpuidlib]::cpuid(1, 2, 28) # Function id 1 contains bitset with flags for main features, and in third register (ECX) bit 28 indicates AVX.
+  }
+  function SupportAVX2()
+  {
+    [cpuidlib]::cpuid(7, 1, 5) # Function id 7 contains bitset with flags for extended features, and in second register (EBX) bit 5 indicates AVX2.
+  }
+  function SupportAVX512()
+  {
+    [cpuidlib]::cpuid(7, 1, 16) # Function id 7 contains bitset with flags for extended features, and in second register (EBX) bit 16 indicates AVX-512 Foundation - the core extension required by all imiplementations of AVX-512.
+  }
+  function SupportAES()
+  {
+    [cpuidlib]::cpuid(1, 2, 25) # Function id 1 contains bitset with flags for main features, and in third register (ECX) bit 25 indicates AES.
+  }
 */
 
 #include "Targetver.h"
