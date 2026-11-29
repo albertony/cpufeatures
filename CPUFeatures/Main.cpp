@@ -22,11 +22,10 @@ bool match_option(const wchar_t* arg, const wchar_t* option_full = nullptr, cons
 int wmain(int argc, wchar_t *argv[], wchar_t *envp[])
 {
 	if (argc > 1 && match_option(argv[1], L"help", L"h", L"?")) {
-		wchar_t* exeName = wcsrchr(argv[0], L'\\');
-		if (exeName)
-			++exeName;
-		else
-			exeName = argv[0];
+		wchar_t* exeName = argv[0];
+		for (wchar_t* p = argv[0]; *p; ++p)
+			if (*p == L'\\' || *p == L'/') // The name starts after the last path separator, which can be a backslash or a forward slash
+				exeName = p + 1;
 
 		std::wcout << std::endl;
 		std::wcout << exeName << L" version " << VERSION_STRING << std::endl;
