@@ -75,14 +75,14 @@ public:
     static bool SHA(void) { return CPU_Rep.f_7_EBX_[29]; }
     static bool PREFETCHWT1(void) { return CPU_Rep.f_7_ECX_[0]; }
     static bool LAHF(void) { return CPU_Rep.f_81_ECX_[0]; }
-    static bool LZCNT(void) { return CPU_Rep.isIntel_ && CPU_Rep.f_81_ECX_[5]; }
-    static bool ABM(void) { return CPU_Rep.isAMD_ && CPU_Rep.f_81_ECX_[5]; }
+    static bool LZCNT(void) { return CPU_Rep.f_81_ECX_[5]; } // Changed by Albertony: AMD sets this bit too (calls it ABM), so not Intel-only
+    static bool ABM(void) { return CPU_Rep.f_81_ECX_[5]; } // Changed by Albertony: Same bit as LZCNT, so not AMD-only
     static bool SSE4a(void) { return CPU_Rep.isAMD_ && CPU_Rep.f_81_ECX_[6]; }
     static bool XOP(void) { return CPU_Rep.isAMD_ && CPU_Rep.f_81_ECX_[11]; }
     static bool TBM(void) { return CPU_Rep.isAMD_ && CPU_Rep.f_81_ECX_[21]; }
-    static bool SYSCALL(void) { return CPU_Rep.isIntel_ && CPU_Rep.f_81_EDX_[11]; }
+    static bool SYSCALL(void) { return CPU_Rep.f_81_EDX_[11]; } // Changed by Albertony: AMD sets this bit too, so not Intel-only
     static bool MMXEXT(void) { return CPU_Rep.isAMD_ && CPU_Rep.f_81_EDX_[22]; }
-    static bool RDTSCP(void) { return CPU_Rep.isIntel_ && CPU_Rep.f_81_EDX_[27]; }
+    static bool RDTSCP(void) { return CPU_Rep.f_81_EDX_[27]; } // Changed by Albertony: AMD sets this bit too, so not Intel-only
 	static bool LongMode(void) { return CPU_Rep.f_81_EDX_[29]; } // Added by Albertony: Long mode means it is x86-64/AMD64 CPU
     static bool _3DNOWEXT(void) { return CPU_Rep.isAMD_ && CPU_Rep.f_81_EDX_[30]; }
     static bool _3DNOW(void) { return CPU_Rep.isAMD_ && CPU_Rep.f_81_EDX_[31]; }
