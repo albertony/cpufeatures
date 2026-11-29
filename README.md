@@ -1,20 +1,21 @@
 # CPUFeatures
 
-A set of utilities, libraries and code examples for exploring CPU features (extended instruction sets)
-supported by the processor it runs on.
+A set of utilities, libraries and code examples for exploring CPU features (extended
+instruction sets) supported by the processor it runs on.
 
 The project includes the following sub-projects
-* CPUFeatures
-* CPUFeaturesCustomAction
-* CPUFeaturesLibrary
-* cpuid
+
+- CPUFeatures
+- CPUFeaturesCustomAction
+- CPUFeaturesLibrary
+- cpuid
 
 See also my project [InstructionSets](https://github.com/albertony/instructionsets),
 where I have combined the knowledge from this project with an dissasembler, so that
 one can list the instruction sets used by a specified executable. It also supports
 a complete CPU features mode like in this project.
 
-## CPUFeatures
+## CPUFeatures (sub-project)
 
 Command line application for checking which CPU features (extended instruction sets) the
 processor it runs on support. In case of AVX features, when using the [default mode](#default-mode),
@@ -38,7 +39,7 @@ and debug builds have additional suffix d.
 
 ### Usage
 
-```
+```text
 CPUFeatures[32|64][d] [-help|-h|-?]
 CPUFeatures[32|64][d] [[-microsoft|-ms|-m]|[-avx|-a]] [[-supported|-s]|[-unsupported|-u]] [-xml|-x]
 ```
@@ -68,10 +69,12 @@ src/libsodium/include/sodium/private/common.h), just slightly modified to fit my
 application.
 
 See:
-* https://github.com/jedisct1/libsodium
+
+- <https://github.com/jedisct1/libsodium>
 
 See also:
-* https://docs.microsoft.com/en-us/cpp/intrinsics/cpuid-cpuidex
+
+- <https://docs.microsoft.com/en-us/cpp/intrinsics/cpuid-cpuidex>
 
 ### Microsoft mode
 
@@ -97,10 +100,10 @@ Most of the source code is copied from the Microsoft Docs article about the __cp
 intrinsic, just slightly modified to fit my application.
 
 See:
-* https://docs.microsoft.com/en-us/cpp/intrinsics/cpuid-cpuidex
-* https://en.wikipedia.org/wiki/CPUID
-* https://software.intel.com/sites/default/files/managed/c5/15/architecture-instruction-set-extensions-programming-reference.pdf
 
+- <https://docs.microsoft.com/en-us/cpp/intrinsics/cpuid-cpuidex>
+- <https://en.wikipedia.org/wiki/CPUID>
+- <https://software.intel.com/sites/default/files/managed/c5/15/architecture-instruction-set-extensions-programming-reference.pdf>
 
 ### AVX mode
 
@@ -120,13 +123,14 @@ Based on source code from the Microsoft Docs article about the __cpuid/__cpuidex
 intrinsic, with information about newer AVX features from Wikipedia article about CPUID.
 
 See:
-* https://docs.microsoft.com/en-us/cpp/intrinsics/cpuid-cpuidex
-* https://en.wikipedia.org/wiki/CPUID
-* https://software.intel.com/sites/default/files/managed/c5/15/architecture-instruction-set-extensions-programming-reference.pdf
+
+- <https://docs.microsoft.com/en-us/cpp/intrinsics/cpuid-cpuidex>
+- <https://en.wikipedia.org/wiki/CPUID>
+- <https://software.intel.com/sites/default/files/managed/c5/15/architecture-instruction-set-extensions-programming-reference.pdf>
 
 About AVX:
 
-```
+```text
 Advanced Vector Extensions (AVX)
   AVX is the original extension, introduced in the Sandy Bridge architecture in 2008.
   AVX2 expands AVX and introduces Fused Multiply-Accumulate (FMA) operations. Introduced in the Haswell architecture in 2013.
@@ -143,15 +147,15 @@ The instruction set consists of the following:
     AVX-512 Vector Length Extensions (VL) – extends most AVX-512 operations to also operate on XMM (128-bit) and YMM (256-bit) registers (including XMM16-XMM31 and YMM16-YMM31 in x86-64 mode).
     AVX-512 Byte and Word Instructions (BW) – extends AVX-512 to cover 8-bit and 16-bit integer operations.
     AVX-512 Doubleword and Quadword Instructions (DQ) – enhanced 32-bit and 64-bit integer operations.
- Part 3 (Introduced in Cannonlake):
+  Part 3 (Introduced in Cannonlake):
     AVX-512 Integer Fused Multiply Add (IFMA) - fused multiply add for 512-bit integers.
     AVX-512 Vector Byte Manipulation Instructions (VBMI) adds vector byte permutation instructions which are not present in AVX-512BW.
-Part 4 (Introduced with Ice Lake):
+  Part 4 (Introduced with Ice Lake):
     AVX-512 Vector Neural Network Instructions Word variable precision (VNNI) - vector instructions for deep learning.
     AVX-512 Vector Bit Manipulation Instructions 2 (VBMI2)
     AVX-512 Vector Population Count D/Q (POPCNTDQ)
     AVX-512 BITALG (BITALG)
-Part 5 (Introduced in Knights Mill):
+  Part 5 (Introduced in Knights Mill):
     AVX-512 Vector Neural Network Instructions Word variable precision (4VNNIW) - vector instructions for deep learning, enhanced word, variable precision.
     AVX-512 Fused Multiply Accumulation Packed Single precision (4FMAPS) - vector instructions for deep learning, floating point, single precision.
 Only the core extension AVX-512F (AVX-512 Foundation) is required by all implementations.
@@ -167,7 +171,7 @@ described above. Contains individual methods each checking a single specific CPU
 
 The following are the exposed functions:
 
-```
+```text
 SupportSSE
 SupportSSE2
 SupportSSE3
@@ -186,13 +190,13 @@ Example usage:
 Build this project, put the release version of desired platform (e.g. CPUFeaturesCustomAction64.dll) into the
 WiX project directory. Add the following element to include the library into the installer:
 
-```
+```xml
 <Binary Id="CPUFeaturesCustomActionDll" SourceFile=".\CPUFeaturesCustomAction64.dll" />
 ```
 
 Then add custom actions such as the following, to just abort install if return value indicates feature is missing:
 
-```
+```xml
 <CustomAction Id="CustomActionSupportSSE3" BinaryKey="CPUFeaturesCustomActionDll" DllEntry="SupportSSE3"/>
 <InstallExecuteSequence>
     <Custom Action="CustomActionSupportSSE3" After="AppSearch" />
@@ -201,7 +205,7 @@ Then add custom actions such as the following, to just abort install if return v
 
 If your installer has a user interface you probably also want it in the UI sequence to fail early:
 
-```
+```xml
 <InstallUISequence>
     <Custom Action="CustomActionSupportSSE3" After="AppSearch" />
 </InstallUISequence>
@@ -216,7 +220,7 @@ schedule it in the UI sequence (not only execute sequence) since the condition c
 as part of the LaunchConditions action and then it will always fail if our custom action that are supposed to set the
 property value has not been executed yet.
 
-```
+```xml
 <CustomAction Id="CustomActionSupportAVX" BinaryKey="CPUFeaturesCustomActionDll" DllEntry="SupportAVX" Return="ignore"/>
 <InstallExecuteSequence>
     <Custom Action="CustomActionSupportAVX" After="AppSearch" />
@@ -256,6 +260,7 @@ Exported functions:
 
 The interface are tried to be as generally simple to use as possible, for instance for
 loading the library into a managed environment such as C# and PowerShell using DllImport:
+
 - Exporting the functions using module-definition file instead of dllexport to avoid any kind of
   name mangling.
 - Uses stdcall convention, which is the same as Windows API functions use (and exposed as macros
@@ -272,7 +277,7 @@ loading the library into a managed environment such as C# and PowerShell using D
 
 **Example usage from PowerShell:**
 
-```
+```powershell
 # Make sure DllImport will search for the library in the same directory as the current location in PowerShell
 [IO.Directory]::SetCurrentDirectory((Convert-Path (Get-Location -PSProvider FileSystem)))
 
