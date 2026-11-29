@@ -262,7 +262,7 @@ void print_cpu_features_microsoft(std::wostream& stream, bool print_supported, b
         stream << L"<information>" << std::endl;
         stream << L"<vendor>" << InstructionSet::Vendor().c_str() << L"</vendor>" << std::endl;
         stream << L"<brand>" << InstructionSet::Brand().c_str() << L"</brand>" << std::endl;
-		stream << L"<64bit>" << (InstructionSet::LongMode() ? L"true" : L"false") << L"</64bit>" << std::endl; // Added by Albertony
+		stream << L"<is64bit>" << (InstructionSet::LongMode() ? L"true" : L"false") << L"</is64bit>" << std::endl; // Added by Albertony
         stream << L"</information>" << std::endl;
         stream << L"<features>" << std::endl;
     } else {
