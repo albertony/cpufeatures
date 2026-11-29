@@ -59,6 +59,9 @@
 
 # elif defined(_M_ARM64)
 
+#  ifndef __ARM_ARCH
+#   define __ARM_ARCH 1
+#  endif
 #  ifndef __ARM_NEON
 #   define __ARM_NEON 1
 #  endif
@@ -201,7 +204,13 @@ static int _arm_cpu_features(CPUFeatures * const cpu_features)
 
 static void _cpuid(unsigned int cpu_info[4U], const unsigned int cpu_info_type)
 {
-#if defined(_MSC_VER) && (defined(_M_X64) || defined(_M_IX86))
+	/*
+	 * Visual Studio has a __cpuid() intrinsic with 2 parameters,
+	 * but clang defines _MSC_VER as an incompatible __cpuid() macro
+	 * with 5 parameters, that may be defined if <cpuid.h> is
+	 * unintentionally included.
+	 */
+#if defined(_MSC_VER) && (defined(_M_X64) || defined(_M_IX86)) && !defined(__cpuid)
 	__cpuid((int *) cpu_info, cpu_info_type);
 #elif defined(HAVE_CPUID)
 	cpu_info[0] = cpu_info[1] = cpu_info[2] = cpu_info[3] = 0;
@@ -301,7 +310,7 @@ static int _intel_cpu_features(CPUFeatures * const cpu_features)
 			pop ecx
 			pop eax
 		}
-# elif defined(HAVE_AVX_ASM)
+# elif defined(HAVE_AVX_ASM) || defined(HAVE_XGETBV_ASM)
 		__asm__ __volatile__(".byte 0x0f, 0x01, 0xd0" /* XGETBV */
 							 : "=a"(xcr0)
 							 : "c"((uint32_t) 0U)
