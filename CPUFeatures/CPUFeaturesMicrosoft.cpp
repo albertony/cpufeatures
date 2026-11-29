@@ -35,7 +35,7 @@ public:
 	static bool SSE3(void) { return CPU_Rep.f_1_ECX_[0]; }
 	static bool PCLMULQDQ(void) { return CPU_Rep.f_1_ECX_[1]; }
 	static bool MONITOR(void) { return CPU_Rep.f_1_ECX_[3]; }
-	static bool VMX(void) { return CPU_Rep.isIntel_ && CPU_Rep.f_1_ECX_[5]; } // Added by Albertony: Intel VT-x
+	static bool VMX(void) { return CPU_Rep.f_1_ECX_[5]; } // Added by Albertony: Intel VT-x, also implemented by VIA and Zhaoxin, so no vendor check
 	static bool SSSE3(void) { return CPU_Rep.f_1_ECX_[9]; }
 	static bool FMA(void) { return CPU_Rep.f_1_ECX_[12]; }
 	static bool CMPXCHG16B(void) { return CPU_Rep.f_1_ECX_[13]; }
@@ -75,7 +75,7 @@ public:
 	static bool SHA(void) { return CPU_Rep.f_7_EBX_[29]; }
 	static bool PREFETCHWT1(void) { return CPU_Rep.f_7_ECX_[0]; }
 	static bool LAHF(void) { return CPU_Rep.f_81_ECX_[0]; }
-	static bool SVM(void) { return CPU_Rep.isAMD_ && CPU_Rep.f_81_ECX_[2]; } // Added by Albertony: AMD-V
+	static bool SVM(void) { return CPU_Rep.f_81_ECX_[2]; } // Added by Albertony: AMD-V, also implemented by Hygon, so no vendor check
 	static bool LZCNT(void) { return CPU_Rep.f_81_ECX_[5]; } // Changed by Albertony: AMD sets this bit too (calls it ABM), so not Intel-only
 	static bool ABM(void) { return CPU_Rep.f_81_ECX_[5]; } // Changed by Albertony: Same bit as LZCNT, so not AMD-only
 	static bool SSE4a(void) { return CPU_Rep.isAMD_ && CPU_Rep.f_81_ECX_[6]; }
