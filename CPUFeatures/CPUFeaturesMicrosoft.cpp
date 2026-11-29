@@ -215,6 +215,7 @@ static void _print_cpu_features(std::wostream& stream, bool print_supported, boo
 	support_message(L"BMI1",        InstructionSet::BMI1(), print_supported, print_unsupported, print_xml);
 	support_message(L"BMI2",        InstructionSet::BMI2(), print_supported, print_unsupported, print_xml);
 	support_message(L"CLFSH",       InstructionSet::CLFSH(), print_supported, print_unsupported, print_xml);
+	support_message(L"CMOV",        InstructionSet::CMOV(), print_supported, print_unsupported, print_xml); // Added by Albertony
 	support_message(L"CMPXCHG16B",  InstructionSet::CMPXCHG16B(), print_supported, print_unsupported, print_xml);
 	support_message(L"CX8",         InstructionSet::CX8(), print_supported, print_unsupported, print_xml);
 	support_message(L"ERMS",        InstructionSet::ERMS(), print_supported, print_unsupported, print_xml);
