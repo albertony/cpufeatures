@@ -49,6 +49,9 @@ int wmain(int argc, wchar_t *argv[], wchar_t *envp[])
 		std::wcout << L"Usage:" << std::endl;
 		std::wcout << L"  CPUFeatures[32|64][d] [-help|-h|-?]" << std::endl;
 		std::wcout << L"  CPUFeatures[32|64][d] [[-microsoft|-ms|-m]|[-avx|-a]] [[-supported|-s]|[-unsupported|-u]] [-xml|-x]" << std::endl;
+		std::wcout << std::endl;
+		std::wcout << L"Note: Arguments must be given in the order shown above. Arguments in a" << std::endl;
+		std::wcout << L"different order, and unknown arguments, are silently ignored." << std::endl;
 		return EXIT_SUCCESS;
 	}
 	enum Method {

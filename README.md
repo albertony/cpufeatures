@@ -43,6 +43,9 @@ CPUFeatures[32|64][d] [-help|-h|-?]
 CPUFeatures[32|64][d] [[-microsoft|-ms|-m]|[-avx|-a]] [[-supported|-s]|[-unsupported|-u]] [-xml|-x]
 ```
 
+**Note:** Arguments must be given in the order shown above. Arguments in a different order, and
+unknown arguments, are silently ignored.
+
 ### Default mode
 
 The default mode is detecting only the most relevant features, and from both
