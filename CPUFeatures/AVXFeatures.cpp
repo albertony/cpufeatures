@@ -112,23 +112,23 @@ static void _print_feature_support(std::wostream& stream, const wchar_t* feature
 
 static void _print_avx_features(std::wostream& stream, const AVXFeatures& features, bool print_supported, bool print_unsupported, bool print_xml)
 {
-	_print_feature_support(std::wcout, L"AVX", features.avx, print_supported, print_unsupported, print_xml);
-	_print_feature_support(std::wcout, L"AVX2", features.avx2, print_supported, print_unsupported, print_xml);
-	_print_feature_support(std::wcout, L"AVX-512 (F)", features.avx512f, print_supported, print_unsupported, print_xml);
-	_print_feature_support(std::wcout, L"AVX-512 CD", features.avx512cd, print_supported, print_unsupported, print_xml);
-	_print_feature_support(std::wcout, L"AVX-512 ER", features.avx512er, print_supported, print_unsupported, print_xml);
-	_print_feature_support(std::wcout, L"AVX-512 PF", features.avx512pf, print_supported, print_unsupported, print_xml);
-	_print_feature_support(std::wcout, L"AVX-512 VL", features.avx512vl, print_supported, print_unsupported, print_xml);
-	_print_feature_support(std::wcout, L"AVX-512 BW", features.avx512bw, print_supported, print_unsupported, print_xml);
-	_print_feature_support(std::wcout, L"AVX-512 DQ", features.avx512dq, print_supported, print_unsupported, print_xml);
-	_print_feature_support(std::wcout, L"AVX-512 IFMA", features.avx512ifma, print_supported, print_unsupported, print_xml);
-	_print_feature_support(std::wcout, L"AVX-512 VBMI", features.avx512vbmi, print_supported, print_unsupported, print_xml);
-	_print_feature_support(std::wcout, L"AVX-512 VNNI", features.avx512vnni, print_supported, print_unsupported, print_xml);
-	_print_feature_support(std::wcout, L"AVX-512 VBMI2", features.avx512vbmi2, print_supported, print_unsupported, print_xml);
-	_print_feature_support(std::wcout, L"AVX-512 POPCNTDQ", features.avx512popcntdq, print_supported, print_unsupported, print_xml);
-	_print_feature_support(std::wcout, L"AVX-512 BITALG", features.avx512bitalg, print_supported, print_unsupported, print_xml);
-	_print_feature_support(std::wcout, L"AVX-512 4VNNIW", features.avx5124vnniw, print_supported, print_unsupported, print_xml);
-	_print_feature_support(std::wcout, L"AVX-512 4FMAPS", features.avx5124fmaps, print_supported, print_unsupported, print_xml);
+	_print_feature_support(stream, L"AVX", features.avx, print_supported, print_unsupported, print_xml);
+	_print_feature_support(stream, L"AVX2", features.avx2, print_supported, print_unsupported, print_xml);
+	_print_feature_support(stream, L"AVX-512 (F)", features.avx512f, print_supported, print_unsupported, print_xml);
+	_print_feature_support(stream, L"AVX-512 CD", features.avx512cd, print_supported, print_unsupported, print_xml);
+	_print_feature_support(stream, L"AVX-512 ER", features.avx512er, print_supported, print_unsupported, print_xml);
+	_print_feature_support(stream, L"AVX-512 PF", features.avx512pf, print_supported, print_unsupported, print_xml);
+	_print_feature_support(stream, L"AVX-512 VL", features.avx512vl, print_supported, print_unsupported, print_xml);
+	_print_feature_support(stream, L"AVX-512 BW", features.avx512bw, print_supported, print_unsupported, print_xml);
+	_print_feature_support(stream, L"AVX-512 DQ", features.avx512dq, print_supported, print_unsupported, print_xml);
+	_print_feature_support(stream, L"AVX-512 IFMA", features.avx512ifma, print_supported, print_unsupported, print_xml);
+	_print_feature_support(stream, L"AVX-512 VBMI", features.avx512vbmi, print_supported, print_unsupported, print_xml);
+	_print_feature_support(stream, L"AVX-512 VNNI", features.avx512vnni, print_supported, print_unsupported, print_xml);
+	_print_feature_support(stream, L"AVX-512 VBMI2", features.avx512vbmi2, print_supported, print_unsupported, print_xml);
+	_print_feature_support(stream, L"AVX-512 POPCNTDQ", features.avx512popcntdq, print_supported, print_unsupported, print_xml);
+	_print_feature_support(stream, L"AVX-512 BITALG", features.avx512bitalg, print_supported, print_unsupported, print_xml);
+	_print_feature_support(stream, L"AVX-512 4VNNIW", features.avx5124vnniw, print_supported, print_unsupported, print_xml);
+	_print_feature_support(stream, L"AVX-512 4FMAPS", features.avx5124fmaps, print_supported, print_unsupported, print_xml);
 }
 
 void print_avx_features(std::wostream& stream, bool print_supported, bool print_unsupported, bool print_xml)
@@ -138,7 +138,7 @@ void print_avx_features(std::wostream& stream, bool print_supported, bool print_
 		stream << L"<cpu>" << std::endl;
 		stream << L"<features>" << std::endl;
 	}
-	_print_avx_features(std::wcout, features, print_supported, print_unsupported, print_xml);
+	_print_avx_features(stream, features, print_supported, print_unsupported, print_xml);
 	if (print_xml) {
 		stream << L"</features>" << std::endl;
 		stream << L"</cpu>" << std::endl;

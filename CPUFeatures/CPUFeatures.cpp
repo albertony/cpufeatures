@@ -381,29 +381,29 @@ static void _print_feature_support(std::wostream& stream, const wchar_t* feature
 
 static void _print_cpu_features(std::wostream& stream, CPUFeatures * const cpu_features, bool print_supported, bool print_unsupported, bool print_xml)
 {
-    _print_feature_support(std::wcout, L"NEON", cpu_features->has_neon, print_supported, print_unsupported, print_xml);
-    _print_feature_support(std::wcout, L"ARMCRYPTO", cpu_features->has_armcrypto, print_supported, print_unsupported, print_xml);
-    _print_feature_support(std::wcout, L"SSE2", cpu_features->has_sse2, print_supported, print_unsupported, print_xml);
-    _print_feature_support(std::wcout, L"SSE3", cpu_features->has_sse3, print_supported, print_unsupported, print_xml);
-    _print_feature_support(std::wcout, L"SSSE3", cpu_features->has_ssse3, print_supported, print_unsupported, print_xml);
-    _print_feature_support(std::wcout, L"SSE4.1", cpu_features->has_sse41, print_supported, print_unsupported, print_xml);
-    _print_feature_support(std::wcout, L"AVX", cpu_features->has_avx, print_supported, print_unsupported, print_xml);
-    _print_feature_support(std::wcout, L"AVX2", cpu_features->has_avx2, print_supported, print_unsupported, print_xml);
-    _print_feature_support(std::wcout, L"AVX512F", cpu_features->has_avx512f, print_supported, print_unsupported, print_xml);
-    _print_feature_support(std::wcout, L"PCLMUL", cpu_features->has_pclmul, print_supported, print_unsupported, print_xml);
-    _print_feature_support(std::wcout, L"AES-NI", cpu_features->has_aesni, print_supported, print_unsupported, print_xml);
-	_print_feature_support(std::wcout, L"RDRAND", cpu_features->has_rdrand, print_supported, print_unsupported, print_xml);
+    _print_feature_support(stream, L"NEON", cpu_features->has_neon, print_supported, print_unsupported, print_xml);
+    _print_feature_support(stream, L"ARMCRYPTO", cpu_features->has_armcrypto, print_supported, print_unsupported, print_xml);
+    _print_feature_support(stream, L"SSE2", cpu_features->has_sse2, print_supported, print_unsupported, print_xml);
+    _print_feature_support(stream, L"SSE3", cpu_features->has_sse3, print_supported, print_unsupported, print_xml);
+    _print_feature_support(stream, L"SSSE3", cpu_features->has_ssse3, print_supported, print_unsupported, print_xml);
+    _print_feature_support(stream, L"SSE4.1", cpu_features->has_sse41, print_supported, print_unsupported, print_xml);
+    _print_feature_support(stream, L"AVX", cpu_features->has_avx, print_supported, print_unsupported, print_xml);
+    _print_feature_support(stream, L"AVX2", cpu_features->has_avx2, print_supported, print_unsupported, print_xml);
+    _print_feature_support(stream, L"AVX512F", cpu_features->has_avx512f, print_supported, print_unsupported, print_xml);
+    _print_feature_support(stream, L"PCLMUL", cpu_features->has_pclmul, print_supported, print_unsupported, print_xml);
+    _print_feature_support(stream, L"AES-NI", cpu_features->has_aesni, print_supported, print_unsupported, print_xml);
+	_print_feature_support(stream, L"RDRAND", cpu_features->has_rdrand, print_supported, print_unsupported, print_xml);
 }
 
 void print_cpu_features(std::wostream& stream, bool print_supported, bool print_unsupported, bool print_xml)
 {
-    CPUFeatures cpu_features;
+    CPUFeatures cpu_features = {};
     _get_cpu_features(&cpu_features);
     if (print_xml) {
         stream << L"<cpu>" << std::endl;
         stream << L"<features>" << std::endl;
     }
-    _print_cpu_features(std::wcout, &cpu_features, print_supported, print_unsupported, print_xml);
+    _print_cpu_features(stream, &cpu_features, print_supported, print_unsupported, print_xml);
     if (print_xml) {
         stream << L"</features>" << std::endl;
         stream << L"</cpu>" << std::endl;
