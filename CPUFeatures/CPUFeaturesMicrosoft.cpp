@@ -148,6 +148,7 @@ private:
 			// gets the number of the highest valid extended ID.
 			__cpuid(cpui.data(), 0x80000000);
 			nExIds_ = cpui[0];
+			if ((nExIds_ & 0xFFFF0000) != 0x80000000) nExIds_ = 0x80000000; // Added by Albertony: Not a valid extended leaf, so the CPU has none (it returned data from a basic leaf)
 			char brand[0x40];
 			memset(brand, 0, sizeof(brand));
 			for (int i = 0x80000000; i <= nExIds_; ++i)

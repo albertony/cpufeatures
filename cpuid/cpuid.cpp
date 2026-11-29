@@ -106,7 +106,7 @@ BOOL APIENTRY DllMain(HMODULE hModule, DWORD  ul_reason_for_call, LPVOID lpReser
 		__cpuid(cpu_info, 0x0); // Request function id 0 to get the number of the highest valid function ID
 		max_function_id = cpu_info[0];
 		__cpuid(cpu_info, 0x80000000); // Request value at id 0x80000000 to get the highest valid extended function ID
-		max_extended_function_id = cpu_info[0];
+		max_extended_function_id = ((cpu_info[0] & 0xFFFF0000) == 0x80000000) ? cpu_info[0] : 0x80000000; // If the value is not 0x8000xxxx the CPU has no extended function IDs (it returned data from a basic leaf), so only allow 0x80000000 itself
 		break;
 	case DLL_THREAD_ATTACH:
 	case DLL_THREAD_DETACH:

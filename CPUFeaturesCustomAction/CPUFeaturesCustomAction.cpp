@@ -90,7 +90,7 @@ static bool CheckFeature(int functionId, unsigned char registerNumber, unsigned 
 	}
 	else if (functionId < 0) { // Extended function id have unsigned value above INT32_MAX (2147483647), so are represented by a negative signed integers
 		__cpuid(cpu_info, 0x80000000); // Request value at id 0x80000000 to get the highest valid extended function ID
-		if (functionId <= cpu_info[0]) {
+		if ((cpu_info[0] & 0xFFFF0000) == 0x80000000 && functionId <= cpu_info[0]) { // If the value is not 0x8000xxxx the CPU has no extended function IDs (it returned data from a basic leaf)
 			__cpuid(cpu_info, functionId);
 			support = (cpu_info[registerNumber] & 1 << bitNumber) != 0; // Check specified bit in specified register
 		}
