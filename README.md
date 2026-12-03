@@ -74,7 +74,7 @@ See:
 
 See also:
 
-- <https://docs.microsoft.com/en-us/cpp/intrinsics/cpuid-cpuidex>
+- <https://learn.microsoft.com/cpp/intrinsics/cpuid-cpuidex>
 
 ### Microsoft mode
 
@@ -101,7 +101,7 @@ intrinsic, just slightly modified to fit my application.
 
 See:
 
-- <https://docs.microsoft.com/en-us/cpp/intrinsics/cpuid-cpuidex>
+- <https://learn.microsoft.com/cpp/intrinsics/cpuid-cpuidex>
 - <https://en.wikipedia.org/wiki/CPUID>
 - <https://software.intel.com/sites/default/files/managed/c5/15/architecture-instruction-set-extensions-programming-reference.pdf>
 
@@ -119,12 +119,12 @@ information returned with various values of function_id is processor-dependent.
 This implementation is detecting all AVX-related features, from Intel and AMD processors,
 but can only be compiled by Microsoft (Visual C++) compiler.
 
-Based on source code from the Microsoft Docs article about the __cpuid/__cpuidex
+Inspired by the sample code in the Microsoft Docs article about the __cpuid/__cpuidex
 intrinsic, with information about newer AVX features from Wikipedia article about CPUID.
 
 See:
 
-- <https://docs.microsoft.com/en-us/cpp/intrinsics/cpuid-cpuidex>
+- <https://learn.microsoft.com/cpp/intrinsics/cpuid-cpuidex>
 - <https://en.wikipedia.org/wiki/CPUID>
 - <https://software.intel.com/sites/default/files/managed/c5/15/architecture-instruction-set-extensions-programming-reference.pdf>
 
@@ -333,3 +333,14 @@ function SupportAES()
     [cpuidlib]::cpuid(1, 2, 25) # Function id 1 contains bitset with flags for main features, and in third register (ECX) bit 25 indicates AES.
 }
 ```
+
+## License
+
+This is free software under the terms of the MIT license (check the [LICENSE](LICENSE) file for details).
+
+Parts of the source code are copied from other projects, and their licenses are included in the
+source files containing them:
+
+- CPUFeatures/CPUFeatures.cpp: From [libsodium](https://github.com/jedisct1/libsodium), under the ISC license.
+- CPUFeatures/CPUFeaturesMicrosoft.cpp: From the Microsoft Docs article about the
+  [__cpuid/__cpuidex intrinsics](https://learn.microsoft.com/cpp/intrinsics/cpuid-cpuidex), under the MIT license.

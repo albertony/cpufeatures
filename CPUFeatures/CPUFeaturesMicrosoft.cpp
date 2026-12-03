@@ -13,9 +13,29 @@
 //
 // Most of the source code is copied from the Microsoft Docs article about the __cpuid/__cpuidex
 // intrinsic, just slightly modified to fit my application.
-// See: https://docs.microsoft.com/en-us/cpp/intrinsics/cpuid-cpuidex
+// See: https://learn.microsoft.com/cpp/intrinsics/cpuid-cpuidex
 // See also: https://en.wikipedia.org/wiki/CPUID
 // See also: https://software.intel.com/sites/default/files/managed/c5/15/architecture-instruction-set-extensions-programming-reference.pdf
+//
+// License of the Microsoft Docs sample code, which applies to the parts copied from it:
+//
+//   The MIT License (MIT)
+//   Copyright (c) Microsoft Corporation
+//
+//   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+//   associated documentation files (the "Software"), to deal in the Software without restriction,
+//   including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+//   and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+//   subject to the following conditions:
+//
+//   The above copyright notice and this permission notice shall be included in all copies or substantial
+//   portions of the Software.
+//
+//   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+//   NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+//   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+//   WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+//   SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 //
 #include "Targetver.h"
 #include <iostream>

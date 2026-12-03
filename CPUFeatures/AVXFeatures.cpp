@@ -11,9 +11,9 @@
 // This implementation is detecting all AVX-related features, from Intel and AMD processors,
 // but can only be compiled by Microsoft (Visual C++) compiler.
 //
-// Based on source code from the Microsoft Docs article about the __cpuid/__cpuidex
+// Inspired by the sample code in the Microsoft Docs article about the __cpuid/__cpuidex
 // intrinsic, with information about newer AVX features from Wikipedia article about CPUID.
-// See: https://docs.microsoft.com/en-us/cpp/intrinsics/cpuid-cpuidex
+// See: https://learn.microsoft.com/cpp/intrinsics/cpuid-cpuidex
 // See also: https://en.wikipedia.org/wiki/CPUID
 // See also: https://software.intel.com/sites/default/files/managed/c5/15/architecture-instruction-set-extensions-programming-reference.pdf
 //
